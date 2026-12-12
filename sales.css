@@ -1,0 +1,46 @@
+.call-preview { min-width: 0; color: var(--ink); font-family: var(--display, "ZT Nature"), sans-serif; }
+.call-preview > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.shell .call-preview h2 { margin: 0; color: var(--ink); font-size: clamp(19px,2vw,24px); line-height: 1.2; letter-spacing: -.025em; }
+.preview-tabs { display: flex; border: 1px solid #a9a6a1; border-radius: 6px; background: white; padding: 2px; }
+.shell .preview-tabs button, .shell .preview-cue footer button { width: auto; min-width: 44px; min-height: 44px; padding: 0 12px; margin: 0; font: inherit; font-size: 14px; border: 0; border-radius: 4px; background: transparent; color: #49464b; }
+.shell .preview-tabs button[aria-pressed="true"] { color: white; background: #252239; }
+.preview-scene { padding: clamp(24px,3vw,44px) clamp(14px,3vw,42px); background: #f1efea; }
+.preview-situation { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.preview-situation select { width: auto; min-height: 44px; font: inherit; font-size: 13px; max-width: 65%; padding: 4px 8px; background: transparent; border: 1px solid #a6a09c; border-radius: 4px; color: #393637; }
+.preview-situation > span { font-size: 13px; font-weight: 500; color: #5c5754; }
+.preview-scene blockquote { margin: 6px 0 clamp(22px,3vw,40px); font-size: clamp(17px,1.7vw,23px); line-height: 1.35; max-width: 31ch; color: #393637; }
+.preview-cue { margin-left: clamp(0px,2vw,30px); background: white; border: 1px solid #c7c3c1; border-top: 3px solid var(--blue); border-radius: 5px; box-shadow: 0 8px 20px #3028190c; }
+.preview-mast { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 17px 20px 0; font-size: 13px; color: var(--blue); }
+.preview-mast span { margin-left: auto; color: #625d62; font-size: 12px; }
+.shell .preview-cue > p { color: var(--ink); font-size: clamp(23px,2.2vw,34px); font-weight: 500; letter-spacing: -.032em; line-height: 1.16; margin: 13px 20px 20px; min-height: 2.35em; text-wrap: pretty; }
+.preview-cue footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); padding-inline: 8px; }
+.shell .preview-cue footer button { color: var(--blue); }
+.call-preview button:hover, .offer-form button:hover { text-decoration: underline; }
+.offer-form label, .type-field label { display: block; margin: 12px 0 5px; font-size: 14px; font-weight: 500; }
+.offer-form :is(textarea,select), .type-field select, #outcome, .live-type select { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; min-height: 44px; padding: 9px 10px; border: 1px solid #aaa5a2; border-radius: 5px; color: var(--ink); background: white; }
+.offer-form textarea { resize: vertical; }
+.offer-form button, #outcome { margin-block: 12px; }
+.offer-form p[role="status"]:empty { display: none; }
+.type-field { margin-block: 14px; }
+.method-outline { font-size: 14px; line-height: 1.55; }
+.method-outline ol { margin: 5px 0 14px; padding-left: 23px; }
+.live-type { display: flex; align-items: center; justify-content: flex-end; gap: 10px; font-size: 13px; }
+.live-type select { width: auto; }
+#offerDialog { max-height: 85dvh; overflow-y: auto; }
+#offerDialog .offer-form { display: block; }
+.offer-open { width: 100%; }
+.video-mode .sales-prep, .video-mode .call-preview, #studio.has-conversation .call-preview, body.call-view .call-preview { display: none; }
+#studio:not(.video-mode):not(.has-conversation) #panelSlot, #studio:not(.video-mode):not(.has-conversation) .transcript { display: none; }
+#studio:not(.video-mode):not(.has-conversation) .workspace { display: block; }
+#studioCallType { margin-left: 5px; }
+.call-preview button:focus-visible, .offer-form :focus-visible, .type-field select:focus-visible { outline: 2px solid #242199; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .preview-cue { margin-left: 0; }
+  .preview-mast { padding: 12px 14px 0; }
+  .preview-scene { padding: 20px 12px; }
+  .shell .preview-cue > p { margin: 12px 14px 18px; }
+}
+
+.shell .call-preview > header { position: static; min-height: auto; background: transparent; }
+.offer-open, #offerSummary { overflow-wrap: anywhere; }
+

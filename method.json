@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "stages": {
+    "auto": [
+      "Ouvrir l’échange",
+      "Trouver ce qui coince réellement",
+      "Mesurer la conséquence réelle",
+      "Valider l’objectif et le décideur",
+      "Relier le diagnostic à l’offre",
+      "Traiter l’objection et demander la décision"
+    ],
+    "r1": [
+      "Ouvrir l’échange",
+      "Trouver ce qui coince réellement",
+      "Mesurer la conséquence réelle",
+      "Valider l’objectif et le décideur",
+      "Relier le diagnostic à l’offre",
+      "Traiter l’objection et demander la décision"
+    ],
+    "r2": [
+      "Reprendre le point convenu au R1",
+      "Valider ce qui a changé",
+      "Présenter la réponse au besoin",
+      "Lever le dernier frein",
+      "Demander la décision"
+    ]
+  },
+  "guide": {
+    "auto": "Ouvre par une question neutre sur ce que le prospect veut obtenir de cet échange. Ne suppose pas qu’il a déjà été qualifié. Si un accord est possible aujourd’hui, accompagne la vente jusqu’à la décision. Quand le prospect décrit son activité, applique le déroulé du R1 tant qu’aucun rendez-vous précédent n’est établi. Trouver ce qui coince réellement. Aujourd’hui, ça te coûte quoi concrètement ? Vérifie la conséquence réelle.",
+    "r1": "Ouvre sur le déclencheur. Trouver ce qui coince réellement sur un exemple récent. Aujourd’hui, ça te coûte quoi concrètement ? Fais préciser la conséquence réelle, l’objectif et qui décide. Valide le diagnostic. Relie un livrable de la fiche offre au résultat voulu. Annonce seulement le prix connu. Traite le frein réel et demande la décision dès que le prospect est prêt. Respecte un refus.",
+    "r2": "Reprends le point précis du bilan R1 et demande ce qui a avancé depuis. Sans bilan, demande quel point ils souhaitent trancher. Vérifie ce qui a changé, personnalise la proposition, traite le risque ou le décideur manquant et demande une décision explicite. Ne refais pas la découverte déjà acquise."
+  },
+  "cycles": {
+    "single": "Vente en un appel. Conduis le R1 de la découverte au prix, aux objections et à la décision pendant ce même rendez-vous. Ne propose un second échange que si un obstacle réel reste à traiter et que le prospect en convient.",
+    "two": "Vente en deux appels. Au R1, approfondis l’impact et conviens du sujet et des participants du R2 si nécessaire. Si le prospect veut avancer dès le R1, accompagne sa décision. Au R2, reprends le diagnostic et traite les points ouverts.",
+    "flex": "Selon le prospect. Si les conditions sont réunies, va jusqu’à la décision en R1. Un R2 doit avoir un objectif précis convenu ensemble."
+  },
+  "signals": {
+    "r2": "\\b(notre|ce|le) (deuxieme|second) (appel|rendez-vous|echange)(?!(?: sera| aura lieu| est prevu| est fixe))|\\b(lors de|pendant|depuis|suite a) notre (dernier|premier|precedent) (appel|echange|rendez-vous)|\\b(comme (convenu|prevu|evoque)|on s etait dit).{0,45}(dernier(e)? fois|dernier appel|premier appel)|\\bon (s est|s etait) (parle|vu).{0,22}(semaine derniere|dernier appel)|\\b(on (est|se retrouve) (en|pour le) r2)\\b|\\b(j ai|nous avons|on a) (relu|etudie|examine) (votre|ta|la) proposition (depuis|apres) (notre|le) (appel|dernier rendez-vous)",
+    "r1": "\\b(notre|ce) premier (echange|appel|rendez-vous)|premiere fois (qu on|que nous)|\\bon est en r1\\b"
+  },
+  "future": "\\b(planifi(?:er|ons)|prevoir|prevoyons|programmer|fixer|organiser|faire|convenir d[e u]+|ce sera|ca sera|on fera) (?:de |d |un |notre |le |ce )*(?:second|deuxieme|r2)\\b"
+}

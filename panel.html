@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offbound Sales</title><link rel="icon" href="icon48.png"><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="sales.css"><link rel="stylesheet" href="espace.css"><link rel="stylesheet" href="launch.css"><script type="module" src="panel.js"></script>
+</head><body class="shell extension">
+<a id="skipToMain" class="skip" href="#main">Aller au contenu</a>
+<header class="rail">
+  <div class="identity wordmark"><img src="offbound.png" width="32" height="32" alt=""><strong>Offbound <span>Sales</span></strong></div>
+  <nav aria-label="Espace de travail">
+    <a class="rail-action" id="directNav" href="#coach" aria-current="page"><svg class="ui" aria-hidden="true"><use href="ui.svg#live"/></svg>Coach</a>
+    <a class="rail-action" data-studio="video" href="#videos"><svg class="ui" aria-hidden="true"><use href="ui.svg#film"/></svg>Vidéos</a>
+    <a class="rail-action" data-studio="bilans" href="#bilans"><svg class="ui" aria-hidden="true"><use href="ui.svg#book"/></svg>Bilans</a>
+  </nav>
+  <div class="topline">
+    <div id="studioFoot" hidden><a data-hosted="accueil" target="_blank" rel="noopener" aria-label="Studio Offbound"><span>Studio</span><svg class="ui" aria-hidden="true"><use href="ui.svg#external"/></svg></a></div>
+    <details id="account" hidden><summary aria-label="Mon compte"><svg class="ui" aria-hidden="true"><use href="ui.svg#user"/></svg><span>Mon compte</span><svg class="ui" aria-hidden="true"><use href="ui.svg#down"/></svg></summary><div class="account-menu">
+    <a data-studio="compte" href="#compte">Mon compte Offbound</a><p class="fine">Connexion IA</p><strong id="connected"></strong>
+    <button id="change" class="secondary">Changer de connexion IA</button>
+    <button id="logout" class="text">Déconnecter mon IA</button>
+  </div></details></div>
+</header>
+<main id="main" tabindex="-1">
+<div id="coachView">
+<section id="setup" hidden>
+  <div class="intro"><h1 class="page-title">Connexion IA</h1><p class="page-intro">Choisis le service qui te suggérera les prochaines questions.</p></div>
+  <div class="connection"><h2>Clé personnelle</h2>
+  <form id="connect">
+    <fieldset class="providers"><legend>Fournisseur</legend><div class="choices">
+      <label><input type="radio" name="provider" value="openai" checked>OpenAI</label>
+      <label><input type="radio" name="provider" value="claude">Claude</label>
+    </div></fieldset>
+    <label for="key">Clé API personnelle</label><input id="key" required type="password" autocomplete="off" spellcheck="false" aria-describedby="keyInfo">
+    <p class="fine" id="keyInfo">Ta clé reste dans ce profil Chrome. L’utilisation est facturée sur ton compte API.</p>
+    <button>Tester et connecter</button>
+  </form>
+  <div class="plan"><h2>Forfait ChatGPT</h2>
+    <p class="fine" id="planInfo">Connexion en attente de l’autorisation d’OpenAI.</p>
+    <button id="chatgpt" disabled>Continuer avec ChatGPT</button></div>
+  <button id="back" class="text" hidden>Retour</button>
+  </div>
+</section>
+<section id="home" hidden>
+  <div id="idle">
+    <div class="page-heading">
+      <svg class="voice-print" viewBox="0 0 760 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="thread"><stop stop-color="#b6bcff" stop-opacity="0"/><stop offset=".25" stop-color="#a7bcff" stop-opacity=".55"/><stop offset=".61" stop-color="#f8f6ff"/><stop offset="1" stop-color="#b6c4ff"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#thread)" id="ribbons"></g>
+      </svg>
+      <div><h1 class="page-title" id="idleTitle">Coach en direct</h1>
+        <p class="page-intro" id="idleHint">Partage le son de ta visio, puis autorise ton micro.</p>
+      </div>
+      <div class="launch-actions">
+        <button class="primary-action" id="start"><svg class="ui" aria-hidden="true"><use href="ui.svg#play"/></svg><span id="startLabel">Lancer le coach</span></button>
+        <button id="captions" class="text" hidden>Utiliser les sous-titres Meet</button>
+      </div>
+    </div>
+    <div id="launchFeedback"></div>
+    <button id="showDebrief" aria-expanded="false" aria-controls="debrief" hidden>Voir mon débrief</button>
+    <section id="debrief" aria-label="Débrief du dernier appel" hidden>
+      <p id="recapMemory"></p>
+      <h3 id="recapFactsTitle">Points relevés</h3><ul id="recapFacts"></ul>
+      <h3 id="recapQuestionsTitle">Questions posées et réponses</h3>
+      <ol id="recapQuestions" class="exchange-list"></ol>
+      <details><summary>Relire les échanges</summary><ol id="recapTurns"></ol></details>
+      <button id="archiveRecap" class="secondary">Ouvrir le bilan</button>
+      <button id="exportRecap" class="text" hidden>Transférer au Studio Offbound</button>
+    </section>
+
+    <div class="launch-grid">
+      <section class="coach-preview" aria-labelledby="previewTitle">
+        <div class="preview-head"><h2 id="previewTitle">Aperçu du prompteur</h2>
+        <button class="cue-memo" type="button" data-preview-memo aria-pressed="false" aria-controls="exampleCue"><svg class="ui" aria-hidden="true"><use href="ui.svg#book"/></svg><span data-memo-action>Mémo</span></button></div>
+        <div class="scenario-bar">
+          <div class="scenario-choices" role="group" aria-label="Exemple d’appel">
+            <button type="button" data-example="r1" aria-pressed="true"><span>R1</span> Premier appel</button>
+            <button type="button" data-example="r2" aria-pressed="false"><span>R2</span> Reprise</button>
+          </div>
+          <div class="preview-situation">
+            <select aria-label="Étape du premier appel"><option value="discovery">Découverte</option><option value="closing">Décision en R1</option></select>
+            <span class="scenario-stage" hidden></span>
+          </div>
+        </div>
+        <div class="prompt-sheet">
+          <article class="preview-cue" id="exampleCue" aria-live="polite" aria-atomic="true">
+            <div class="cue-label"><svg class="ui" aria-hidden="true"><use href="ui.svg#live"/></svg><strong data-cue-title>Question à poser</strong></div>
+            <p></p>
+          </article>
+          <div class="prospect-line">
+            <svg class="ui" aria-hidden="true"><use href="ui.svg#user"/></svg>
+            <div><span>Le prospect</span><blockquote></blockquote></div>
+          </div>
+        </div>
+      </section>
+      <section class="prep" aria-labelledby="prepTitle">
+        <h2 id="prepTitle">Préparer l’appel</h2>
+        <details id="studioContext" hidden><summary>Contexte reçu du studio</summary><p id="callContext"></p><button id="clearContext" class="text">Retirer le contexte</button></details>
+        <div class="type-field"><label for="callType">Type d’appel</label><select id="callType"><option value="auto">Détection automatique</option><option value="r1">R1 · Premier appel</option><option value="r2">R2 · Reprise</option></select></div>
+        <div id="transcriptionKeyField" hidden><label for="transcriptionKey">Clé API OpenAI pour la transcription</label>
+          <input id="transcriptionKey" type="password" autocomplete="off" spellcheck="false">
+          <p class="fine">Pour cet appel uniquement. La transcription est facturée sur ton compte API OpenAI.</p>
+        </div>
+        <div class="launch-settings">
+  <details id="settings"><summary><svg class="ui" aria-hidden="true"><use href="ui.svg#user"/></svg><span>Mon offre<small id="offerSummary">Mon offre et mon cycle de vente</small></span><svg class="ui" aria-hidden="true"><use href="ui.svg#down"/></svg></summary>
+    <div id="offerEditor"></div><p id="linkedOffer" hidden>Cette fiche vient de ton compte studio. <a data-hosted="mes-infos" href="#compte">Modifier mes infos</a></p>
+  </details>
+  <details class="audio-help"><summary><svg class="ui" aria-hidden="true"><use href="ui.svg#file"/></svg><span>Méthode Offbound<small>Déroulé des appels R1 et R2</small></span><svg class="ui" aria-hidden="true"><use href="ui.svg#down"/></svg></summary><div class="method-outline" id="methodOutline"></div></details>
+  <details class="audio-help"><summary><svg class="ui" aria-hidden="true"><use href="ui.svg#mic"/></svg><span>Sources audio<small>Micro et son de la visio</small></span><svg class="ui" aria-hidden="true"><use href="ui.svg#down"/></svg></summary>
+    <p>Dans Chrome, choisis l’onglet de ta visio et active le partage audio. Pour une appli Windows, choisis « Écran entier » avec le son du système. Les autres sons du PC seront aussi captés.</p><p>Autorise ton micro et garde cet onglet ouvert. Partage uniquement ta présentation avec le prospect.</p>
+    <p>OpenAI transcrit ton micro et le son partagé. Ton fournisseur IA reçoit la transcription et ton script.</p>
+  </details>
+  </div>
+      </section>
+    </div>
+    <p class="capture-note"><svg class="ui" aria-hidden="true"><use href="ui.svg#lock"/></svg><span>Préviens les participants avant l’appel. OpenAI transcrit ton micro et le son partagé.</span></p>
+  </div>
+  <div id="live" hidden>
+    <div class="live-bar"><h1 class="status"><i></i><span id="captionStatus">Connexion à l’appel…</span></h1><label class="live-type">Type d’appel <select id="liveType"><option value="auto">Automatique</option><option value="r1">R1 · Premier appel</option><option value="r2">R2 · Reprise</option></select></label>
+    <button id="float" class="text">Ouvrir la fenêtre flottante</button>
+    <button id="stop" class="secondary">Terminer l’appel</button></div>
+    <div class="audio-check" id="audioCheck" hidden>
+      <div class="audio-sources" aria-label="Signal reçu par le coach">
+        <span class="audio-channel" id="micMeter" role="img"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Micro</span>
+        <span class="audio-channel" id="callMeter" role="img"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Appel</span>
+      </div>
+      <p class="device-name" id="micName"></p>
+    </div>
+    <div class="call-sheet">
+    <div class="call-mast"><span class="call-brand"><img src="icon48.png" width="24" height="24" alt=""><svg class="ui" aria-hidden="true"><use href="ui.svg#live"/></svg><span>Durée du suivi</span><time id="elapsed" role="timer" datetime="PT0S">00:00</time></span><span id="phase"></span></div>
+    <div class="cards">
+      <section class="coach-pane" aria-live="polite" aria-atomic="true">
+        <div class="next-question"><h3 id="actionLabel">Écoute</h3><h2 id="question">En attente du premier échange.</h2></div>
+        <div class="gap"><h3>À creuser</h3><p id="angle"></p></div>
+        <div class="rephrase" hidden><h3>Autre formulation</h3><p id="rephrase"></p></div>
+      </section>
+      <section class="client-pane">
+        <h2><svg class="memo-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>Le prospect</h2>
+        <ul id="facts"></ul>
+        <blockquote id="clientQuote">Son objectif, ses freins et les chiffres à retenir.</blockquote>
+        <div class="reflection"><h3>Pour valider ses mots</h3><p id="reflection"></p></div>
+      </section>
+    </div>
+    <section class="qa-pane">
+      <h2><svg class="memo-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M21 9v9h-3v3l-5-3h-2M7 8h7M7 11h4"/></svg>Questions posées<span id="qaCount"></span></h2>
+      <p id="qaEmpty">Je note tes questions et ses réponses au fil de l’appel.</p>
+      <ol id="qaList" class="exchange-list"></ol>
+    </section>
+    </div>
+    <p id="activity" class="fine" role="status"></p><button id="retry" class="text" hidden>Relancer la suggestion</button>
+    <details><summary>Derniers échanges</summary><div id="turns" class="turns"></div></details>
+  </div>
+</section>
+</div>
+<div id="spaceView" class="extension-space" hidden>
+  <section id="accountPage" hidden>
+    <div class="heading"><div><h1 class="page-title">Mon compte</h1><p class="page-intro">Renseigne ton offre et ton cycle de vente pour guider le coach et tes analyses.</p></div></div>
+    <div class="account-grid">
+      <div>
+        <h2>Profil Chrome</h2>
+        <div class="account"><svg width="16" height="16" aria-hidden="true"><use href="ui.svg#user"/></svg><span id="profile"></span></div>
+        <p>Tes vidéos et tes bilans sont enregistrés dans ce profil.</p>
+        <a href="#connexion">Gérer ma connexion IA</a>
+      </div>
+      <div id="spaceOffer"><h2>Mon offre</h2></div>
+    </div>
+  </section>
+  <section id="library" aria-labelledby="title" hidden>
+    <div class="heading library-heading">
+      <div><h1 class="page-title" id="title"></h1><p class="page-intro" id="intro"></p></div>
+      <button id="add" class="primary import-button" hidden><svg aria-hidden="true"><use href="ui.svg#upload"/></svg>Importer une vidéo</button>
+    </div>
+    <div id="videoTools" class="video-tools" hidden>
+      <p id="videoCount" aria-live="polite"></p>
+      <label class="video-search"><svg aria-hidden="true"><use href="ui.svg#search"/></svg><input id="videoSearch" type="search" placeholder="Rechercher une vidéo" aria-label="Rechercher une vidéo par nom"></label>
+      <label class="video-filter"><select id="videoFilter" aria-label="Filtrer par état du bilan"><option value="">Tous les statuts</option><option value="saved">À analyser</option><option value="working">En cours</option><option value="ready">Bilan prêt</option><option value="failed">À reprendre</option></select><svg aria-hidden="true"><use href="ui.svg#down"/></svg></label>
+    </div>
+    <div class="video-tools" id="reviewTools" hidden>
+      <p id="reviewCount" aria-live="polite"></p>
+      <label class="video-search"><svg aria-hidden="true"><use href="ui.svg#search"/></svg><input type="search" id="reviewSearch" placeholder="Nom, date ou notes" aria-label="Rechercher un bilan par nom, date ou notes"></label>
+      <label class="video-filter"><select id="reviewFilter" aria-label="Type de rendez-vous"><option value="">Tous les appels</option><option value="r1">R1 · Premier appel</option><option value="r2">R2 · Reprise</option></select><svg aria-hidden="true"><use href="ui.svg#down"/></svg></label>
+    </div>
+    <div id="items"></div>
+    <div class="no-matches" id="noReviewMatch" hidden><h2>Aucun bilan trouvé</h2><button class="clear-filters" type="button" id="clearReviews">Effacer les filtres</button></div>
+    <div id="fileDrag" hidden><svg aria-hidden="true"><use href="ui.svg#upload"/></svg>Dépose ton enregistrement</div>
+  </section>
+  <template id="firstVideo">
+    <div class="empty first-video">
+      <div class="first-video-art"><img src="video-library.webp" width="1024" height="683" alt=""></div>
+      <div class="first-video-copy">
+        <h2>Importe ton premier appel</h2>
+        <p>Dépose ton enregistrement ici ou sélectionne un fichier sur ton ordinateur.</p>
+        <button class="primary import-button" type="button"><svg aria-hidden="true"><use href="ui.svg#upload"/></svg>Choisir un fichier</button>
+        <small>Vidéo ou audio · MP4, WebM, MOV, MP3</small>
+      </div>
+    </div>
+  </template>
+  <template id="firstReview">
+    <div class="empty empty-reviews">
+      <svg class="ui" aria-hidden="true"><use href="ui.svg#book"/></svg>
+      <h2>Ton premier bilan apparaîtra ici</h2>
+      <p>Termine un appel avec le coach ou analyse un enregistrement.</p>
+      <div class="empty-review-actions"><a class="primary-action" href="#coach">Ouvrir le coach</a><a href="#videos">Mes vidéos</a></div>
+    </div>
+  </template>
+  <section id="record" hidden>
+    <a href="#bilans" id="spaceBack">Mes bilans</a>
+    <div class="heading"><div><p id="meta"></p><h1 class="page-title" id="name"></h1></div></div>
+    <div class="spread">
+      <div><video controls playsinline preload="metadata" id="movie" hidden></video><p id="playError" hidden>Chrome ne peut pas lire ce format. Importe une version MP4 ou WebM avec son.</p><p id="notes"></p>
+        <details id="transcript"><summary>Transcription</summary><ol id="segments"></ol></details>
+      </div>
+      <div class="analysis"><h2>Bilan de l’appel</h2><p id="reviewPhase" role="status"></p>
+        <label id="keyField" hidden>Clé OpenAI pour transcrire l’audio<input id="audioKey" type="password" autocomplete="off"></label>
+        <button id="run" class="primary">Analyser l’appel</button><a id="spaceConnect" href="#connexion" hidden>Connecter mon IA</a>
+        <div id="points"></div><div id="related"></div><button id="attach" class="text" hidden>Ajouter la vidéo de cet appel</button>
+      </div>
+    </div>
+    <button id="delete" class="text delete">Supprimer</button>
+  </section>
+  <input type="file" id="file" aria-label="Choisir une vidéo" accept="video/*,audio/*,.webm,.mov,.mp4,.m4a,.wav,.mp3" hidden>
+  <p id="status" role="status"></p>
+</div>
+<div id="pageFeedback"><p id="notice" role="status" hidden></p></div>
+</main></body></html>
