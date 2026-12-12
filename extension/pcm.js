@@ -37,4 +37,4 @@ class Pcm extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor("dysales-pcm",Pcm);
+registerProcessor("offbound-pcm",Pcm);

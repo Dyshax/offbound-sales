@@ -112,7 +112,7 @@ export async function requestText(connection, system, input, signal) {
 let r1Method;
 async function loadR1() {
   if (r1Method) return r1Method;
-  const response = await fetch(new URL("./Prompt-R1-Offbound-Sales.md", import.meta.url));
+  const response = await fetch(new URL("./prompt-r1.md", import.meta.url));
   if (!response.ok) throw new Error("Impossible de charger le prompt R1.");
   const prompt = await response.text();
   const points = [...prompt.matchAll(/^\|\s*\*\*([^*]+)\*\*/gm)].map(match => match[1]);
